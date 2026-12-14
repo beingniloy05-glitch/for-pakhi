@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>I Am Sorry, Pakhi — From Bear 🌹</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display, Dancing Script, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --crimson-deep: #0d0205;
+      --crimson-velvet: #1f050c;
+      --rose-gold: #f4c2c2;
+      --rose-gold-bright: #ffd6d6;
+      --gold-warm: #e6b87d;
+      --ruby-glow: rgba(225, 29, 72, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--crimson-deep);
+      color: #fff5f6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-handwriting {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    /* Ambient Parallax Ken Burns Background using image_ce7289.jpg */
+    .bg-roses-layer {
+      position: fixed;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      background-image: url('image_ce7289.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.28) saturate(1.25) blur(3px);
+      animation: kenBurnsSlow 28s ease-in-out infinite alternate;
+      z-index: 0;
+      pointer-events: none;
+      transition: filter 1.2s ease, transform 0.4s ease-out;
+    }
+
+    .bg-roses-layer.celebrate-bg {
+      filter: brightness(0.45) saturate(1.4) blur(1px);
+    }
+
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.07) translate(-1.2%, -1%); }
+      100% { transform: scale(1.03) translate(1.2%, 1.2%); }
+    }
+
+    /* Deep Crimson Radial Vignette */
+    .vignette-overlay {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(159, 18, 57, 0.22) 0%, rgba(13, 2, 5, 0.88) 78%, rgba(8, 1, 3, 0.96) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Particle Canvas */
+    #petalCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Frosted Luxury Glass Card */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(36, 7, 15, 0.72), rgba(18, 3, 8, 0.82));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(244, 194, 194, 0.24);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 228, 230, 0.2),
+        0 0 35px rgba(225, 29, 72, 0.16);
+    }
+
+    /* Rose Image Frame with Heartbeat Glow */
+    .rose-frame {
+      position: relative;
+      border-radius: 1.5rem;
+      padding: 4px;
+      background: linear-gradient(135deg, #f4c2c2, #be123c, #e6b87d, #881337);
+      box-shadow: 0 0 30px rgba(225, 29, 72, 0.45);
+      animation: heartbeatPulse 3.4s ease-in-out infinite;
+    }
+
+    @keyframes heartbeatPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 26px rgba(225, 29, 72, 0.42); }
+      14% { transform: scale(1.022); box-shadow: 0 0 42px rgba(244, 63, 94, 0.72); }
+      28% { transform: scale(1); box-shadow: 0 0 26px rgba(225, 29, 72, 0.42); }
+      42% { transform: scale(1.015); box-shadow: 0 0 36px rgba(244, 63, 94, 0.6); }
+      70% { transform: scale(1); }
+    }
+
+    /* Luxury Glowing Button */
+    .btn-luxe {
+      background: linear-gradient(135deg, #be123c 0%, #e11d48 50%, #9f1239 100%);
+      border: 1px solid rgba(255, 214, 214, 0.45);
+      box-shadow: 0 10px 28px rgba(225, 29, 72, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, opacity 0.3s ease;
+    }
+
+    .btn-luxe:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 36px rgba(244, 63, 94, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-luxe:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .btn-luxe:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    /* Page Transitions */
+    .page-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-section.active {
+      display: flex;
+    }
+
+    .page-section.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Page 2: Hurt Cloud & Hold-to-Melt Meter */
+    .hurt-cloud {
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hurt-cloud.dissolved {
+      opacity: 0;
+      transform: scale(1.35) translateY(-16px);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .hold-ring-btn {
+      position: relative;
+      touch-action: none;
+    }
+
+    /* Page 3: Wax Sealed Envelope */
+    .envelope-box {
+      position: relative;
+      background: linear-gradient(160deg, rgba(65, 12, 26, 0.92), rgba(33, 6, 14, 0.96));
+      border: 1px solid rgba(230, 184, 125, 0.4);
+      border-radius: 1.25rem;
+      overflow: hidden;
+      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wax-seal {
+      width: 78px;
+      height: 78px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 30%, #f5d093, #c98a3c 65%, #8a5619 100%);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.6),
+        inset 0 2px 5px rgba(255, 250, 230, 0.7),
+        inset 0 -3px 6px rgba(92, 52, 8, 0.7);
+      border: 3px solid rgba(255, 236, 196, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: sealGlow 2.4s ease-in-out infinite;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .wax-seal:active {
+      transform: scale(0.9);
+    }
+
+    @keyframes sealGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(230, 184, 125, 0.45), 0 8px 20px rgba(0,0,0,0.6); }
+      50% { box-shadow: 0 0 34px rgba(245, 208, 147, 0.85), 0 8px 24px rgba(0,0,0,0.6); }
+    }
+
+    .letter-paper {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(14px);
+      transition: max-height 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+    }
+
+    .letter-paper.unfolded {
+      max-height: 620px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Page 4: Interactive Truth Bloom Cards */
+    .truth-card {
+      background: linear-gradient(135deg, rgba(58, 10, 23, 0.75), rgba(26, 4, 11, 0.85));
+      border: 1px solid rgba(244, 194, 194, 0.25);
+      transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .truth-card.bloomed {
+      background: linear-gradient(135deg, rgba(136, 19, 55, 0.55), rgba(48, 8, 20, 0.88));
+      border-color: rgba(253, 186, 116, 0.65);
+      box-shadow: 0 10px 28px rgba(225, 29, 72, 0.28);
+      transform: translateY(-2px);
+    }
+
+    /* Page 5: Promise Vow Pills */
+    .vow-item {
+      background: rgba(38, 7, 16, 0.7);
+      border: 1px solid rgba(244, 194, 194, 0.2);
+      transition: all 0.35s ease;
+      cursor: pointer;
+    }
+
+    .vow-item.sealed {
+      background: linear-gradient(135deg, rgba(159, 18, 57, 0.45), rgba(68, 12, 28, 0.85));
+      border-color: #f4c2c2;
+      box-shadow: 0 0 22px rgba(244, 63, 94, 0.32);
+    }
+
+    /* Subtle Shimmer Text */
+    .text-rose-shimmer {
+      background: linear-gradient(90deg, #ffe4e6 0%, #f4c2c2 35%, #fde68a 50%, #f4c2c2 65%, #ffe4e6 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 5s linear infinite;
+    }
+
+    @keyframes shimmerText {
+      to { background-position: 200% center; }
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between min-h-[100dvh] relative">
+
+  <!-- Background Roses Image Layer -->
+  <div id="bgRosesLayer" class="bg-roses-layer"></div>
+  <div class="vignette-overlay"></div>
+
+  <!-- Interactive Rose Petals & Hearts Canvas -->
+  <canvas id="petalCanvas"></canvas>
+
+  <!-- Top Navigation & Ambient Music Bar -->
+  <header class="relative z-20 w-full max-w-lg mx-auto px-4 pt-4 pb-2 flex items-center justify-between">
+    <!-- Step Progress Dots -->
+    <div class="flex items-center gap-2" id="progressDots" aria-label="Apology Journey Progress">
+      <span class="step-dot w-6 h-1.5 rounded-full bg-rose-400 transition-all duration-300"></span>
+      <span class="step-dot w-2 h-1.5 rounded-full bg-rose-200/30 transition-all duration-300"></span>
+      <span class="step-dot w-2 h-1.5 rounded-full bg-rose-200/30 transition-all duration-300"></span>
+      <span class="step-dot w-2 h-1.5 rounded-full bg-rose-200/30 transition-all duration-300"></span>
+      <span class="step-dot w-2 h-1.5 rounded-full bg-rose-200/30 transition-all duration-300"></span>
+      <span class="step-dot w-2 h-1.5 rounded-full bg-rose-200/30 transition-all duration-300"></span>
+    </div>
+
+    <!-- Page Counter & Music Toggle -->
+    <div class="flex items-center gap-2">
+      <span id="pageIndicatorText" class="text-[11px] uppercase tracking-widest text-rose-200/70 font-medium">01 / 06</span>
+      <button
+        id="musicToggleBtn"
+        type="button"
+        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-rose-950/75 border border-rose-300/30 text-rose-100 shadow-lg hover:bg-rose-900/80 transition active:scale-95"
+      >
+        <span id="musicIcon">🎵</span>
+        <span id="musicLabel">Soft Melody</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main 6-Page Interactive Container -->
+  <main class="relative z-10 flex-1 flex items-center justify-center w-full max-w-lg mx-auto px-4 py-3">
+
+    <!-- ==================== PAGE 1: I AM SORRY ==================== -->
+    <section id="page-1" class="page-section active visible flex-col items-center text-center w-full">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 w-full flex flex-col items-center">
+        <span class="inline-block px-3.5 py-1 rounded-full text-[11px] uppercase tracking-[0.22em] text-amber-200/90 bg-rose-950/80 border border-amber-300/25 mb-4">
+          For My Dearest Pakhi 🕊️
+        </span>
+
+        <!-- Framed Red Roses Bouquet (image_ce7289.jpg) -->
+        <div class="rose-frame w-48 h-56 sm:w-56 sm:h-64 mb-5 overflow-hidden shadow-2xl">
+          <img
+            src="image_ce7289.jpg"
+            alt="Fresh Red Roses for Pakhi"
+            onerror="this.src='https://placehold.co/400x500/4c0519/ffe4e6?text=Roses+For+Pakhi'"
+            class="w-full h-full object-cover rounded-[1.25rem] transition-transform duration-700 hover:scale-105"
+          />
+          <div class="absolute bottom-2.5 inset-x-2.5 py-1 px-2 rounded-xl bg-black/55 backdrop-blur-md border border-rose-200/20">
+            <p class="text-[11px] text-rose-100/95 font-medium tracking-wide">Every rose carries Bear's heartbeat</p>
+          </div>
+        </div>
+
+        <h1 class="font-serif-luxury text-3xl sm:text-4xl font-bold tracking-wide text-rose-shimmer mb-2">
+          I AM SORRY
+        </h1>
+
+        <p class="text-sm sm:text-base text-rose-100/85 leading-relaxed max-w-sm mb-6">
+          Before anything else, Pakhi, please take these roses from your Bear. My heart feels so heavy knowing I made you sad.
+        </p>
+
+        <button
+          type="button"
+          onclick="goToPage(2)"
+          class="btn-luxe w-full sm:w-auto px-7 py-3.5 rounded-2xl text-sm sm:text-base font-semibold text-white tracking-wide flex items-center justify-center gap-2"
+        >
+          <span>Accept These Roses & Open My Heart</span>
+          <span>🌹</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: BEAR DIDN'T WANT TO SAY THAT ==================== -->
+    <section id="page-2" class="page-section flex-col items-center text-center w-full">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 w-full flex flex-col items-center">
+        <div class="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-300/30 flex items-center justify-center text-2xl mb-3 shadow-inner">
+          🐻💔
+        </div>
+
+        <h2 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-rose-shimmer leading-snug mb-3">
+          BEAR DIDN'T WANT TO SAY THAT
+        </h2>
+
+        <p class="text-sm sm:text-base text-rose-100/85 leading-relaxed mb-5">
+          Those words slipped out in a clumsy, thoughtless moment—and I regret them deeply. You never deserved to feel hurt by me, Pakhi. My love for you is gentle, and I hate that I clouded your smile.
+        </p>
+
+        <!-- Interactive Hurt Clouds that dissolve when holding the heart button -->
+        <div class="grid grid-cols-3 gap-2 w-full mb-5" id="hurtCloudsGrid">
+          <div class="hurt-cloud rounded-2xl py-2.5 px-2 bg-slate-900/75 border border-rose-200/15 text-xs text-rose-200/80">
+            🌧️ Heavy Words
+          </div>
+          <div class="hurt-cloud rounded-2xl py-2.5 px-2 bg-slate-900/75 border border-rose-200/15 text-xs text-rose-200/80">
+            💔 Silent Hurt
+          </div>
+          <div class="hurt-cloud rounded-2xl py-2.5 px-2 bg-slate-900/75 border border-rose-200/15 text-xs text-rose-200/80">
+            🥀 Sadness
+          </div>
+        </div>
+
+        <!-- Press & Hold Interactive Healing Bar -->
+        <div class="w-full mb-5">
+          <div class="w-full h-3 rounded-full bg-rose-950/90 border border-rose-300/25 overflow-hidden mb-3 p-0.5">
+            <div id="healProgressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-rose-500 via-amber-300 to-rose-400 transition-all duration-75"></div>
+          </div>
+
+          <button
+            id="holdHealBtn"
+            type="button"
+            class="hold-ring-btn w-full py-3.5 px-5 rounded-2xl bg-rose-900/65 hover:bg-rose-800/75 border border-amber-300/40 text-amber-100 font-medium text-sm flex items-center justify-center gap-2 shadow-lg transition"
+          >
+            <span id="holdHealIcon">✨</span>
+            <span id="holdHealLabel">Press & Hold to Melt the Hurt Away</span>
+          </button>
+        </div>
+
+        <button
+          id="page2NextBtn"
+          type="button"
+          disabled
+          onclick="goToPage(3)"
+          class="btn-luxe w-full py-3.5 rounded-2xl text-sm font-semibold text-white tracking-wide"
+        >
+          Read Bear's Letter to Pakhi →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: I AM SORRY PAKHI (WAX SEALED LETTER) ==================== -->
+    <section id="page-3" class="page-section flex-col items-center text-center w-full">
+      <div class="glass-card rounded-3xl p-6 sm:p-7 w-full flex flex-col items-center">
+        <span class="text-xs uppercase tracking-[0.2em] text-amber-200/80 mb-1">From the bottom of my heart</span>
+        <h2 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-rose-shimmer mb-4">
+          I AM SORRY PAKHI
+        </h2>
+
+        <!-- Interactive Wax-Sealed Envelope -->
+        <div class="envelope-box w-full p-5 sm:p-6 mb-5 shadow-2xl">
+          <!-- Seal Prompt State -->
+          <div id="sealPromptContainer" class="flex flex-col items-center py-4">
+            <p class="text-xs text-rose-200/80 mb-4">Tap the golden wax seal to open Bear's handwritten apology</p>
+            <button
+              id="waxSealBtn"
+              type="button"
+              onclick="openEnvelope()"
+              class="wax-seal"
+              aria-label="Break Wax Seal"
+            >
+              <span class="font-serif-luxury font-bold text-amber-950 text-base tracking-tighter">B ♥ P</span>
+            </button>
+          </div>
+
+          <!-- Unfolded Handwritten Letter -->
+          <div id="letterContent" class="letter-paper text-left">
+            <p class="font-handwriting text-2xl sm:text-3xl text-amber-200 mb-2">
+              My sweet Pakhi,
+            </p>
+            <p class="text-sm sm:text-[15px] text-rose-100/90 leading-relaxed space-y-2.5">
+              <span class="block mb-2.5">
+                I am truly, deeply sorry. When you are hurt, nothing in my world feels right. You are the softest, brightest part of my days, and I never want to be the reason your eyes lose their sparkle.
+              </span>
+              <span class="block mb-2.5">
+                Forget the careless words Bear said—hold onto the truth that you are cherished, respected, and loved more than words could ever measure.
+              </span>
+            </p>
+            <div class="mt-4 pt-3 border-t border-rose-300/20 flex items-center justify-between">
+              <span class="font-handwriting text-xl text-rose-200">Forever your Bear 🐻🌹</span>
+              <span class="text-xs text-amber-200/80">With all my love</span>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="page3NextBtn"
+          type="button"
+          disabled
+          onclick="goToPage(4)"
+          class="btn-luxe w-full py-3.5 rounded-2xl text-sm font-semibold text-white tracking-wide"
+        >
+          See 3 Truths About You →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: 3 LITTLE TRUTHS FOR PAKHI ==================== -->
+    <section id="page-4" class="page-section flex-col items-center text-center w-full">
+      <div class="glass-card rounded-3xl p-6 sm:p-7 w-full flex flex-col items-center">
+        <h2 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-rose-shimmer mb-1.5">
+          Why Pakhi Means Everything
+        </h2>
+        <p class="text-xs sm:text-sm text-rose-200/80 mb-5">
+          Tap each rose card to bloom a reminder for your heart (<span id="truthCount">0</span>/3)
+        </p>
+
+        <div class="space-y-3 w-full mb-6 text-left">
+          <!-- Card 1 -->
+          <div onclick="bloomTruth(this, 0)" class="truth-card rounded-2xl p-4 flex items-start gap-3.5">
+            <div class="truth-icon text-2xl mt-0.5 transition-transform duration-500">🥀</div>
+            <div class="flex-1">
+              <h3 class="text-sm font-semibold text-rose-100">Tap to open Truth #1</h3>
+              <p class="truth-body hidden text-xs sm:text-sm text-rose-100/90 mt-1 leading-relaxed">
+                Your laugh and peace of mind are Bear's favorite place in the entire universe. When you smile, everything heals.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div onclick="bloomTruth(this, 1)" class="truth-card rounded-2xl p-4 flex items-start gap-3.5">
+            <div class="truth-icon text-2xl mt-0.5 transition-transform duration-500">🥀</div>
+            <div class="flex-1">
+              <h3 class="text-sm font-semibold text-rose-100">Tap to open Truth #2</h3>
+              <p class="truth-body hidden text-xs sm:text-sm text-rose-100/90 mt-1 leading-relaxed">
+                Even in quiet moments or silly misunderstandings, Pakhi is always the first and only person my heart chooses.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div onclick="bloomTruth(this, 2)" class="truth-card rounded-2xl p-4 flex items-start gap-3.5">
+            <div class="truth-icon text-2xl mt-0.5 transition-transform duration-500">🥀</div>
+            <div class="flex-1">
+              <h3 class="text-sm font-semibold text-rose-100">Tap to open Truth #3</h3>
+              <p class="truth-body hidden text-xs sm:text-sm text-rose-100/90 mt-1 leading-relaxed">
+                No clumsy mistake will ever be bigger than how deeply Bear cares for you and wants to protect your heart.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="page4NextBtn"
+          type="button"
+          disabled
+          onclick="goToPage(5)"
+          class="btn-luxe w-full py-3.5 rounded-2xl text-sm font-semibold text-white tracking-wide"
+        >
+          Bear's Promises to Pakhi →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: BEAR'S PROMISES TO PAKHI ==================== -->
+    <section id="page-5" class="page-section flex-col items-center text-center w-full">
+      <div class="glass-card rounded-3xl p-6 sm:p-7 w-full flex flex-col items-center">
+        <span class="text-xs uppercase tracking-[0.2em] text-amber-200/85 mb-1">Pinky Promise 🤙</span>
+        <h2 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-rose-shimmer mb-1.5">
+          Bear's Vows to You
+        </h2>
+        <p class="text-xs sm:text-sm text-rose-200/80 mb-5">
+          Tap each promise to lock it into Bear's heart
+        </p>
+
+        <div class="space-y-3 w-full mb-6 text-left">
+          <div onclick="toggleVow(this)" class="vow-item rounded-2xl p-4 flex items-center gap-3.5">
+            <span class="vow-check w-7 h-7 rounded-full border border-rose-300/40 flex items-center justify-center text-sm shrink-0">🤍</span>
+            <span class="text-xs sm:text-sm text-rose-100/90 font-medium">
+              To pause, breathe, and speak gently to my Pakhi—always.
+            </span>
+          </div>
+
+          <div onclick="toggleVow(this)" class="vow-item rounded-2xl p-4 flex items-center gap-3.5">
+            <span class="vow-check w-7 h-7 rounded-full border border-rose-300/40 flex items-center justify-center text-sm shrink-0">🤍</span>
+            <span class="text-xs sm:text-sm text-rose-100/90 font-medium">
+              To never let you carry hurt alone or feel unheard for a second.
+            </span>
+          </div>
+
+          <div onclick="toggleVow(this)" class="vow-item rounded-2xl p-4 flex items-center gap-3.5">
+            <span class="vow-check w-7 h-7 rounded-full border border-rose-300/40 flex items-center justify-center text-sm shrink-0">🤍</span>
+            <span class="text-xs sm:text-sm text-rose-100/90 font-medium">
+              To make you smile ten times brighter every single day.
+            </span>
+          </div>
+        </div>
+
+        <button
+          id="page5NextBtn"
+          type="button"
+          disabled
+          onclick="goToPage(6)"
+          class="btn-luxe w-full py-3.5 rounded-2xl text-sm font-semibold text-white tracking-wide"
+        >
+          One Final Question for Pakhi 🌹
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: WILL YOU FORGIVE BEAR? (FINALE) ==================== -->
+    <section id="page-6" class="page-section flex-col items-center text-center w-full">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 w-full flex flex-col items-center">
+        <!-- Roses Frame Returns -->
+        <div class="rose-frame w-36 h-40 sm:w-44 sm:h-48 mb-4 overflow-hidden">
+          <img
+            src="image_ce7289.jpg"
+            alt="Roses for Pakhi"
+            onerror="this.src='https://placehold.co/400x450/4c0519/ffe4e6?text=For+Pakhi'"
+            class="w-full h-full object-cover rounded-[1.25rem]"
+          />
+        </div>
+
+        <!-- Pre-Forgiveness Interactive Prompt -->
+        <div id="forgiveAskBlock" class="w-full flex flex-col items-center">
+          <h2 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-rose-shimmer mb-2">
+            Can Bear Have a Smile Back, Pakhi?
+          </h2>
+          <p id="pleadSubtext" class="text-sm text-rose-100/85 leading-relaxed mb-6">
+            I am sorry, Pakhi. Bear didn't want to say that—and Bear misses your sweet smile so much.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
+            <button
+              id="forgiveYesBtn"
+              type="button"
+              onclick="celebrateForgiveness()"
+              class="btn-luxe w-full sm:w-auto px-7 py-3.5 rounded-2xl text-sm sm:text-base font-semibold text-white tracking-wide shadow-xl"
+            >
+              I Forgive You, Bear ❤️
+            </button>
+
+            <button
+              id="forgiveNoBtn"
+              type="button"
+              onclick="handlePlayfulDodge()"
+              class="w-full sm:w-auto px-5 py-3 rounded-2xl text-xs sm:text-sm font-medium bg-rose-950/75 border border-rose-300/25 text-rose-200/85 hover:bg-rose-900/70 transition-all duration-300"
+            >
+              Still a tiny bit mad 😤
+            </button>
+          </div>
+        </div>
+
+        <!-- Post-Forgiveness Celebration Keepsake -->
+        <div id="forgiveSuccessBlock" class="hidden w-full flex-col items-center">
+          <div class="inline-block px-4 py-1 rounded-full bg-amber-300/20 border border-amber-300/40 text-amber-200 text-xs font-medium mb-3">
+            🎉 Pakhi Smiled! Bear's Heart is Full 🎉
+          </div>
+          <h2 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-rose-shimmer mb-2">
+            Thank You, My Sweet Pakhi!
+          </h2>
+          <p class="font-handwriting text-2xl sm:text-3xl text-rose-100 leading-snug mb-4">
+            "You are my whole world, Pakhi. Bear loves you endlessly—today, tomorrow, and always."
+          </p>
+          <p class="text-xs text-rose-200/75 mb-5">
+            Tap anywhere on the screen to send floating hearts & rose petals ✨
+          </p>
+          <button
+            type="button"
+            onclick="resetJourney()"
+            class="px-5 py-2.5 rounded-xl text-xs font-medium bg-rose-950/80 border border-rose-300/30 text-rose-100 hover:bg-rose-900/80 transition"
+          >
+            ↺ Replay Our Moment
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="relative z-10 text-center pb-3 px-4">
+    <p class="text-[11px] text-rose-200/50 tracking-wider">
+      Crafted with endless love by Bear 🐻 for Pakhi 🕊️
+    </p>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       1. AMBIENT WEB AUDIO API MUSIC-BOX & CHIME SYNTHESIZER (NO EXTERNAL FILES)
+       ========================================================================= */
+    class GentleMelodyEngine {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.intervalId = null;
+        this.step = 0;
+        // Warm romantic arpeggio frequencies (Fmaj7 -> Cmaj7 -> Dm7 -> Bbmaj7)
+        this.notes = [
+          349.23, 440.00, 523.25, 659.25, 523.25, 440.00,
+          261.63, 329.63, 392.00, 493.88, 392.00, 329.63,
+          293.66, 349.23, 440.00, 523.25, 440.00, 349.23,
+          233.08, 293.66, 349.23, 440.00, 349.23, 293.66
+        ];
+      }
+
+      initContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playTone(freq, duration = 1.4, volume = 0.045, type = 'sine') {
+        try {
+          this.initContext();
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.05);
+        } catch (e) {
+          // Ignore autoplay restrictions before first user gesture
+        }
+      }
+
+      playChime(baseFreq = 587.33) {
+        this.playTone(baseFreq, 0.9, 0.06, 'sine');
+        setTimeout(() => this.playTone(baseFreq * 1.25, 1.1, 0.045, 'sine'), 90);
+      }
+
+      playCelebrationChord() {
+        const chord = [523.25, 659.25, 783.99, 987.77, 1046.50];
+        chord.forEach((f, idx) => {
+          setTimeout(() => this.playTone(f, 2.2, 0.055, 'sine'), idx * 110);
+        });
+      }
+
+      toggle() {
+        this.initContext();
+        if (this.isPlaying) {
+          clearInterval(this.intervalId);
+          this.isPlaying = false;
+        } else {
+          this.isPlaying = true;
+          this.tick();
+          this.intervalId = setInterval(() => this.tick(), 620);
+        }
+        return this.isPlaying;
+      }
+
+      tick() {
+        if (!this.isPlaying) return;
+        const freq = this.notes[this.step % this.notes.length];
+        this.playTone(freq, 1.8, 0.038, 'sine');
+        this.step++;
+      }
+    }
+
+    const melody = new GentleMelodyEngine();
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicLabel = document.getElementById('musicLabel');
+
+    musicToggleBtn.addEventListener('click', () => {
+      const playing = melody.toggle();
+      musicIcon.textContent = playing ? '🎶' : '🎵';
+      musicLabel.textContent = playing ? 'Playing' : 'Soft Melody';
+    });
+
+    /* =========================================================================
+       2. 3D-STYLE ROSE PETALS, GOLDEN EMBERS & TOUCH HEART BURST CANVAS
+       ========================================================================= */
+    const canvas = document.getElementById('petalCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const petals = [];
+    const sparkles = [];
+    const bursts = [];
+
+    class RosePetal {
+      constructor(randomY = true) {
+        this.reset(randomY);
+      }
+      reset(randomY = false) {
+        this.x = Math.random() * width;
+        this.y = randomY ? Math.random() * height : -24;
+        this.size = 7 + Math.random() * 10;
+        this.speedY = 0.65 + Math.random() * 1.15;
+        this.speedX = (Math.random() - 0.5) * 0.8;
+        this.swayAngle = Math.random() * Math.PI * 2;
+        this.swaySpeed = 0.015 + Math.random() * 0.02;
+        this.rotation = Math.random() * Math.PI * 2;
+        this.rotSpeed = (Math.random() - 0.5) * 0.03;
+        this.flip = Math.random() * Math.PI;
+        this.flipSpeed = 0.02 + Math.random() * 0.03;
+        const hues = ['#e11d48', '#be123c', '#f43f5e', '#9f1239', '#fb7185'];
+        this.color = hues[Math.floor(Math.random() * hues.length)];
+        this.alpha = 0.55 + Math.random() * 0.38;
+      }
+      update() {
+        this.swayAngle += this.swaySpeed;
+        this.x += this.speedX + Math.sin(this.swayAngle) * 0.65;
+        this.y += this.speedY;
+        this.rotation += this.rotSpeed;
+        this.flip += this.flipSpeed;
+        if (this.y > height + 30) this.reset(false);
+      }
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+        ctx.scale(1, Math.max(0.25, Math.abs(Math.cos(this.flip))));
+        ctx.globalAlpha = this.alpha;
+
+        // Organic rose petal teardrop shape
+        ctx.beginPath();
+        ctx.moveTo(0, -this.size);
+        ctx.bezierCurveTo(this.size, -this.size * 0.5, this.size * 0.9, this.size * 0.8, 0, this.size);
+        ctx.bezierCurveTo(-this.size * 0.9, this.size * 0.8, -this.size, -this.size * 0.5, 0, -this.size);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    class GoldenSparkle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.r = 1 + Math.random() * 2.2;
+        this.vy = -0.2 - Math.random() * 0.45;
+        this.phase = Math.random() * Math.PI * 2;
+      }
+      update() {
+        this.y += this.vy;
+        this.phase += 0.04;
+        if (this.y < -10) {
+          this.y = height + 10;
+          this.x = Math.random() * width;
+        }
+      }
+      draw() {
+        const a = 0.25 + 0.55 * Math.abs(Math.sin(this.phase));
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(253, 224, 155, ${a})`;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = '#fde68a';
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    class HeartBurstParticle {
+      constructor(x, y, isGrand = false) {
+        this.x = x;
+        this.y = y;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = (isGrand ? 2.5 : 1.5) + Math.random() * (isGrand ? 5.5 : 3.5);
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed - 1.5;
+        this.life = 1.0;
+        this.decay = 0.014 + Math.random() * 0.015;
+        this.size = (isGrand ? 11 : 8) + Math.random() * 8;
+        this.emoji = Math.random() > 0.35 ? '❤️' : (Math.random() > 0.5 ? '🌹' : '✨');
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.06; // soft gravity
+        this.life -= this.decay;
+      }
+      draw() {
+        if (this.life <= 0) return;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.life);
+        ctx.font = `${this.size}px sans-serif`;
+        ctx.fillText(this.emoji, this.x, this.y);
+        ctx.restore();
+      }
+    }
+
+    function spawnHeartBurst(x, y, count = 12, isGrand = false) {
+      for (let i = 0; i < count; i++) {
+        bursts.push(new HeartBurstParticle(x, y, isGrand));
+      }
+    }
+
+    // Initialize ambient petals & fireflies
+    const petalCount = window.innerWidth < 640 ? 22 : 34;
+    for (let i = 0; i < petalCount; i++) petals.push(new RosePetal(true));
+    for (let i = 0; i < 24; i++) sparkles.push(new GoldenSparkle());
+
+    // Interactive touch/click heart bursts anywhere
+    window.addEventListener('pointerdown', (e) => {
+      spawnHeartBurst(e.clientX, e.clientY, 7, false);
+    });
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, width, height);
+      sparkles.forEach((s) => { s.update(); s.draw(); });
+      petals.forEach((p) => { p.update(); p.draw(); });
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        bursts[i].update();
+        bursts[i].draw();
+        if (bursts[i].life <= 0) bursts.splice(i, 1);
+      }
+      requestAnimationFrame(animateCanvas);
+    }
+
+    window.addEventListener('load', () => {
+      animateCanvas();
+    });
+
+    /* =========================================================================
+       3. 6-PAGE NAVIGATION & INTERACTIVE MECHANICS
+       ========================================================================= */
+    let currentPage = 1;
+    const totalPages = 6;
+
+    function goToPage(targetPage) {
+      if (targetPage < 1 || targetPage > totalPages) return;
+      melody.playChime(523.25 + targetPage * 40);
+      spawnHeartBurst(width / 2, height / 2, 16, false);
+
+      const oldSection = document.getElementById(`page-${currentPage}`);
+      oldSection.classList.remove('visible');
+
+      setTimeout(() => {
+        oldSection.classList.remove('active');
+        currentPage = targetPage;
+
+        const newSection = document.getElementById(`page-${currentPage}`);
+        newSection.classList.add('active');
+        // Force reflow for smooth fade-in
+        void newSection.offsetWidth;
+        newSection.classList.add('visible');
+
+        updateProgressUI();
+      }, 320);
+    }
+
+    function updateProgressUI() {
+      document.getElementById('pageIndicatorText').textContent = `0${currentPage} / 0${totalPages}`;
+      const dots = document.querySelectorAll('.step-dot');
+      dots.forEach((dot, index) => {
+        if (index + 1 === currentPage) {
+          dot.className = 'step-dot w-6 h-1.5 rounded-full bg-rose-400 transition-all duration-300';
+        } else if (index + 1 < currentPage) {
+          dot.className = 'step-dot w-2 h-1.5 rounded-full bg-amber-300/80 transition-all duration-300';
+        } else {
+          dot.className = 'step-dot w-2 h-1.5 rounded-full bg-rose-200/30 transition-all duration-300';
+        }
+      });
+    }
+
+    /* --- PAGE 2: HOLD-TO-MELT HURT MECHANIC --- */
+    let healPercent = 0;
+    let healInterval = null;
+    let healComplete = false;
+    const holdHealBtn = document.getElementById('holdHealBtn');
+    const healProgressBar = document.getElementById('healProgressBar');
+    const holdHealLabel = document.getElementById('holdHealLabel');
+    const holdHealIcon = document.getElementById('holdHealIcon');
+    const page2NextBtn = document.getElementById('page2NextBtn');
+    const hurtClouds = document.querySelectorAll('.hurt-cloud');
+
+    function startHealing(e) {
+      if (e) e.preventDefault();
+      if (healComplete) return;
+      melody.playTone(440, 0.6, 0.04);
+      holdHealLabel.textContent = 'Keep Holding... Melting Hurt Away...';
+      healInterval = setInterval(() => {
+        healPercent = Math.min(100, healPercent + 3.2);
+        healProgressBar.style.width = `${healPercent}%`;
+
+        if (healPercent >= 33 && hurtClouds[0]) hurtClouds[0].classList.add('dissolved');
+        if (healPercent >= 66 && hurtClouds[1]) hurtClouds[1].classList.add('dissolved');
+        if (healPercent >= 95 && hurtClouds[2]) hurtClouds[2].classList.add('dissolved');
+
+        if (healPercent >= 100) {
+          clearInterval(healInterval);
+          healComplete = true;
+          holdHealIcon.textContent = '💖';
+          holdHealLabel.textContent = 'All Hurt Melted Into Warmth!';
+          holdHealBtn.classList.add('border-emerald-300/50', 'bg-rose-800/80');
+          page2NextBtn.disabled = false;
+          melody.playChime(659.25);
+          spawnHeartBurst(width / 2, height * 0.55, 24, true);
+        }
+      }, 45);
+    }
+
+    function stopHealing() {
+      if (healComplete) return;
+      clearInterval(healInterval);
+      if (healPercent < 100) {
+        holdHealLabel.textContent = 'Press & Hold to Melt the Hurt Away';
+      }
+    }
+
+    holdHealBtn.addEventListener('pointerdown', startHealing);
+    holdHealBtn.addEventListener('pointerup', stopHealing);
+    holdHealBtn.addEventListener('pointerleave', stopHealing);
+    holdHealBtn.addEventListener('pointercancel', stopHealing);
+
+    /* --- PAGE 3: WAX SEALED LETTER --- */
+    let envelopeOpened = false;
+    function openEnvelope() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+      melody.playChime(587.33);
+      spawnHeartBurst(width / 2, height * 0.48, 22, true);
+
+      const sealPrompt = document.getElementById('sealPromptContainer');
+      const letterContent = document.getElementById('letterContent');
+      const page3NextBtn = document.getElementById('page3NextBtn');
+
+      sealPrompt.style.opacity = '0';
+      setTimeout(() => {
+        sealPrompt.style.display = 'none';
+        letterContent.classList.add('unfolded');
+        page3NextBtn.disabled = false;
+      }, 280);
+    }
+
+    /* --- PAGE 4: 3 BLOOMING TRUTH CARDS --- */
+    const bloomedSet = new Set();
+    const truthTitles = [
+      'Your Smile is Bear’s Peace',
+      'Always My Favorite Person',
+      'Love Bigger Than Any Mistake'
+    ];
+
+    function bloomTruth(cardEl, index) {
+      if (!bloomedSet.has(index)) {
+        bloomedSet.add(index);
+        cardEl.classList.add('bloomed');
+        cardEl.querySelector('.truth-icon').textContent = '🌹';
+        cardEl.querySelector('.truth-icon').style.transform = 'scale(1.2) rotate(8deg)';
+        cardEl.querySelector('h3').textContent = truthTitles[index];
+        cardEl.querySelector('.truth-body').classList.remove('hidden');
+
+        melody.playChime(523.25 + index * 65);
+        const rect = cardEl.getBoundingClientRect();
+        spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 12, false);
+
+        document.getElementById('truthCount').textContent = bloomedSet.size;
+        if (bloomedSet.size === 3) {
+          document.getElementById('page4NextBtn').disabled = false;
+        }
+      }
+    }
+
+    /* --- PAGE 5: BEAR'S PROMISE VOWS --- */
+    let sealedVows = 0;
+    function toggleVow(vowEl) {
+      if (vowEl.classList.contains('sealed')) return;
+      vowEl.classList.add('sealed');
+      vowEl.querySelector('.vow-check').textContent = '❤️';
+      sealedVows++;
+
+      melody.playChime(587.33 + sealedVows * 55);
+      const rect = vowEl.getBoundingClientRect();
+      spawnHeartBurst(rect.left + 28, rect.top + rect.height / 2, 10, false);
+
+      if (sealedVows >= 3) {
+        document.getElementById('page5NextBtn').disabled = false;
+      }
+    }
+
+    /* --- PAGE 6: PLAYFUL DODGE & GRAND FORGIVENESS CELEBRATION --- */
+    let dodgeCount = 0;
+    const pleadMessages = [
+      "Bear promises extra chocolates & warm hugs! 🍫🐻",
+      "Pretty please, Pakhi? Bear is on his knees! 🥺🌹",
+      "Look at those red roses... can Bear have a tiny smile? 💐",
+      "Error 404: Pakhi staying mad at Bear not found! ❤️"
+    ];
+
+    function handlePlayfulDodge() {
+      melody.playTone(392.00, 0.4, 0.04);
+      const noBtn = document.getElementById('forgiveNoBtn');
+      const yesBtn = document.getElementById('forgiveYesBtn');
+      const pleadText = document.getElementById('pleadSubtext');
+
+      pleadText.textContent = pleadMessages[dodgeCount % pleadMessages.length];
+      dodgeCount++;
+
+      // Grow the Forgive button slightly while shrinking the mad button
+      const yesScale = Math.min(1.18, 1 + dodgeCount * 0.045);
+      const noScale = Math.max(0.72, 1 - dodgeCount * 0.07);
+      const offsetX = (Math.random() - 0.5) * 44;
+
+      yesBtn.style.transform = `scale(${yesScale})`;
+      noBtn.style.transform = `translateX(${offsetX}px) scale(${noScale})`;
+
+      if (dodgeCount >= 4) {
+        noBtn.textContent = 'Okay fine, I forgive Bear 💕';
+        noBtn.onclick = celebrateForgiveness;
+      }
+    }
+
+    function celebrateForgiveness() {
+      melody.playCelebrationChord();
+      document.getElementById('bgRosesLayer').classList.add('celebrate-bg');
+
+      document.getElementById('forgiveAskBlock').classList.add('hidden');
+      const successBlock = document.getElementById('forgiveSuccessBlock');
+      successBlock.classList.remove('hidden');
+      successBlock.classList.add('flex');
+
+      // Multi-wave heart & rose explosion
+      spawnHeartBurst(width * 0.5, height * 0.45, 35, true);
+      setTimeout(() => spawnHeartBurst(width * 0.25, height * 0.35, 22, true), 300);
+      setTimeout(() => spawnHeartBurst(width * 0.75, height * 0.35, 22, true), 550);
+    }
+
+    function resetJourney() {
+      // Reset Page 2
+      healPercent = 0;
+      healComplete = false;
+      healProgressBar.style.width = '0%';
+      holdHealIcon.textContent = '✨';
+      holdHealLabel.textContent = 'Press & Hold to Melt the Hurt Away';
+      hurtClouds.forEach(c => c.classList.remove('dissolved'));
+      page2NextBtn.disabled = true;
+
+      // Reset Page 3
+      envelopeOpened = false;
+      const sealPrompt = document.getElementById('sealPromptContainer');
+      sealPrompt.style.display = 'flex';
+      sealPrompt.style.opacity = '1';
+      document.getElementById('letterContent').classList.remove('unfolded');
+      document.getElementById('page3NextBtn').disabled = true;
+
+      // Reset Page 4
+      bloomedSet.clear();
+      document.getElementById('truthCount').textContent = '0';
+      document.querySelectorAll('.truth-card').forEach((card, i) => {
+        card.classList.remove('bloomed');
+        card.querySelector('.truth-icon').textContent = '🥀';
+        card.querySelector('.truth-icon').style.transform = '';
+        card.querySelector('h3').textContent = `Tap to open Truth #${i + 1}`;
+        card.querySelector('.truth-body').classList.add('hidden');
+      });
+      document.getElementById('page4NextBtn').disabled = true;
+
+      // Reset Page 5
+      sealedVows = 0;
+      document.querySelectorAll('.vow-item').forEach(v => {
+        v.classList.remove('sealed');
+        v.querySelector('.vow-check').textContent = '🤍';
+      });
+      document.getElementById('page5NextBtn').disabled = true;
+
+      // Reset Page 6
+      dodgeCount = 0;
+      document.getElementById('bgRosesLayer').classList.remove('celebrate-bg');
+      document.getElementById('forgiveAskBlock').classList.remove('hidden');
+      const successBlock = document.getElementById('forgiveSuccessBlock');
+      successBlock.classList.add('hidden');
+      successBlock.classList.remove('flex');
+      document.getElementById('pleadSubtext').textContent =
+        "I am sorry, Pakhi. Bear didn't want to say that—and Bear misses your sweet smile so much.";
+      const yesBtn = document.getElementById('forgiveYesBtn');
+      const noBtn = document.getElementById('forgiveNoBtn');
+      yesBtn.style.transform = '';
+      noBtn.style.transform = '';
+      noBtn.textContent = 'Still a tiny bit mad 😤';
+      noBtn.onclick = handlePlayfulDodge;
+
+      goToPage(1);
+    }
+  </script>
+</body>
+</html>
